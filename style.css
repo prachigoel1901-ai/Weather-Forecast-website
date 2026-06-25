@@ -1,0 +1,124 @@
+#header h1{
+ color :darkblue;
+ font-style: italic;
+ font-size: 40px;
+ }
+ #header{
+   display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+
+ }
+nav a{
+  text-decoration: none;
+    color: darkblue;
+    margin-left: 15px;
+    font-size: 18px;
+}
+
+body{
+  background:  linear-gradient(135deg, #E3F2FD, #BBDEFB);
+  margin: 0;
+    padding: 0;
+}
+#searchbar{
+   text-align: center;
+} 
+#cityname{
+  width:600px;
+  height:40px;
+  background-color: white;
+  border-radius:10px;
+  border:2px solid orange;
+
+}
+#subc{
+  color:grey;
+  height:40px;
+  border:1px solid white;
+  }
+
+#Weather{
+  border:solid 1px black;
+  width:800px;
+  height:200px;
+  margin:20px auto;
+  background: linear-gradient(to bottom, rgb(48, 192, 240), #aac9df);
+  border-radius:30px;
+  padding:40px;
+  display: flex;
+  justify-content: space-between;
+
+}
+#left{
+  text-align: left;
+  font-size: 20px;
+  
+
+
+}
+#right{
+
+  text-align: right ;
+  font-size:34px;;
+  
+  
+}
+#Wdetails{
+  border:solid 1px black;
+  width:300px;
+  height:200px;
+  margin:40px ;
+  border-radius:30px;
+  padding:20px;
+  background: linear-gradient(to bottom, orange, white);
+  
+
+}
+#horizontal{
+  display:flex;
+}
+#ForecastCards{
+  border:solid 2px brown;
+  width:600px;
+  height:450px;
+  margin:40px ;
+  border-radius:30px;
+  padding:20px;
+  background: linear-gradient(to bottom, pink, white);
+  
+  display: flex;
+  flex-wrap: wrap;
+  gap:10px;
+  justify-content: space-evenly;
+  
+  
+
+}
+.card{
+    width:150px;
+    height:200px;
+    display:flex;
+    flex-direction: column;
+    justify-content:space-evenly;
+    align-items:center;
+    border:2px solid brown;
+    border-radius:8px;
+    background-color: white;
+}
+
+.day{
+    font-size:22px;
+    margin:0;
+}
+
+.icon{
+    font-size:42px;
+    margin:0;
+}
+
+.temperature{
+    font-size:18px;
+    margin:0;
+}
