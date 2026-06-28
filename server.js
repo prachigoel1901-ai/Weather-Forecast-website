@@ -6,12 +6,16 @@ const app = express();
 const cors = require("cors");
 const mongodb = require("mongoose");
 
-app.use(cors());
+app.use(cors({
+    origin: "*"
+}));
 
 const API_KEY = process.env.API_KEY;
 const PORT = process.env.PORT || 3000;
 
-// Schema
+// =======================
+// MongoDB Schema
+// =======================
 const weatherSchema = new mongodb.Schema({
     city: String,
     temperature: Number,
@@ -22,14 +26,19 @@ const weatherSchema = new mongodb.Schema({
 
 const WeatherHistory = mongodb.model("weatherhistory", weatherSchema);
 
-// Connect to MongoDB Atlas
+// =======================
+// MongoDB Connection
+// =======================
 mongodb.connect(process.env.MONGO_URI)
 .then(() => console.log("MongoDB Connected"))
 .catch((err) => console.log(err));
 
+// =======================
 // Current Weather API
+// =======================
 app.get("/weather", async (req, res) => {
     try {
+
         let city = req.query.city;
         let save = req.query.save;
 
@@ -37,6 +46,10 @@ app.get("/weather", async (req, res) => {
 
         let response = await fetch(url);
         let data = await response.json();
+
+        if (data.cod != 200) {
+            return res.status(404).json(data);
+        }
 
         if (save === "true") {
             const weather = new WeatherHistory({
@@ -54,31 +67,45 @@ app.get("/weather", async (req, res) => {
 
     } catch (err) {
         console.log(err);
-        res.status(500).json({ error: "Server Error" });
+        res.status(500).json({
+            message: "Internal Server Error"
+        });
     }
 });
 
+// =======================
 // 5-Day Forecast API
+// =======================
 app.get("/forecast", async (req, res) => {
     try {
+
         let city = req.query.city;
 
-        let url = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${API_KEY}`;
+        let url = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${API_KEY}&units=metric`;
 
         let response = await fetch(url);
         let data = await response.json();
+
+        if (data.cod != "200") {
+            return res.status(404).json(data);
+        }
 
         res.json(data);
 
     } catch (err) {
         console.log(err);
-        res.status(500).json({ error: "Server Error" });
+        res.status(500).json({
+            message: "Internal Server Error"
+        });
     }
 });
 
-// Search History
+// =======================
+// Weather History
+// =======================
 app.get("/history", async (req, res) => {
     try {
+
         let data = await WeatherHistory.find()
             .sort({ _id: -1 })
             .limit(20);
@@ -87,10 +114,22 @@ app.get("/history", async (req, res) => {
 
     } catch (err) {
         console.log(err);
-        res.status(500).json({ error: "Server Error" });
+        res.status(500).json({
+            message: "Internal Server Error"
+        });
     }
 });
 
+// =======================
+// Home Route
+// =======================
+app.get("/", (req, res) => {
+    res.send("Weather Forecast Backend is Running 🚀");
+});
+
+// =======================
+// Start Server
+// =======================
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
